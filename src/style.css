@@ -1,0 +1,22 @@
+html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; user-select: none; }
+#stage { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+#pet { display: block; cursor: grab; }
+
+#bubble {
+  position: relative; margin-bottom: 10px; padding: 8px 12px;
+  background: #fff; color: #1a2a55; border: 2px solid #1d4ed8; border-radius: 14px;
+  font: 600 13px/1.2 "Segoe UI", system-ui, sans-serif; text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,.25);
+}
+#bubble::after {
+  content: ""; position: absolute; left: 50%; bottom: -9px; width: 14px; height: 14px; margin-left: -7px;
+  background: #fff; border-right: 2px solid #1d4ed8; border-bottom: 2px solid #1d4ed8; transform: rotate(45deg);
+}
+#bubble.hidden { display: none; }
+#bubble-buttons { display: flex; gap: 8px; justify-content: center; margin-top: 8px; }
+#bubble button {
+  border: 0; border-radius: 8px; padding: 4px 14px; cursor: pointer;
+  font: 600 12px "Segoe UI", system-ui, sans-serif; color: #fff;
+}
+#yes { background: #2563eb; } #yes:hover { background: #1d4ed8; }
+#no  { background: #94a3b8; } #no:hover  { background: #64748b; }

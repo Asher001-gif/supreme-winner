@@ -1,0 +1,43 @@
+{
+  "name": "desktop-pet",
+  "productName": "DesktopPet",
+  "version": "0.1.0",
+  "description": "A little blue virtual pet that walks along the bottom of your screen.",
+  "main": "src/main.js",
+  "author": "you",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "slice": "python tools/slice.py raw/sprites_raw.png assets/sprites.png",
+    "dist": "electron-builder --win --publish never"
+  },
+  "build": {
+    "appId": "com.example.desktoppet",
+    "productName": "DesktopPet",
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "${productName}.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  }
+}
