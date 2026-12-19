@@ -15,7 +15,6 @@ const WALK_SPEED = 80;                     // px / second on the screen
 const RUN_SPEED = 170;                     // px / second when called to the cursor
 const GRAVITY = 1800;                      // px / s^2 when she drops to the bottom
 const ASK_DELAY_MS = 800;                  // wait after you leave before asking
-const ASK_AFTER_NO_MS = 3 * 60 * 1000;     // ask again after "no" (if you are still away)
 const BUBBLE_TIMEOUT_MS = 10 * 1000;       // ignored bubble = "no"
 const SIT_MS = 5 * 1000;
 // ------------------------------
@@ -31,6 +30,7 @@ let x = 0, y = 0, vy = 0, dir = 1, targetX = 0;
 let homePos = { x: 0, dir: 1 };            // pet position inside the home window
 let homeContent = { x: 100, y: 100, width: HOME_W, height: HOME_H };
 let askAt = 0;                             // 0 = not scheduled
+let askedThisAbsence = false;              // she asks once per time you leave her window
 let askTimer = null;
 let paused = false;
 
@@ -60,13 +60,17 @@ function createHome() {
   home.on('move', rememberHomeBounds);
   home.on('resize', rememberHomeBounds);
 
-  const left = () => { rememberHomeBounds(); askAt = Math.max(askAt || 0, Date.now() + ASK_DELAY_MS); };
+  const left = () => {
+    rememberHomeBounds();
+    if (askedThisAbsence) return;           // already asked since you last visited her window
+    askAt = Math.max(askAt || 0, Date.now() + ASK_DELAY_MS);
+  };
   home.on('blur', left);            // switched to another app / tab
   home.on('minimize', left);
   home.on('hide', left);
-  home.on('focus', () => { askAt = 0; rememberHomeBounds(); returnHome(); });
-  home.on('restore', () => { askAt = 0; returnHome(); });
-  home.on('show', () => { askAt = 0; returnHome(); });
+  home.on('focus', () => { askAt = 0; askedThisAbsence = false; rememberHomeBounds(); returnHome(); });
+  home.on('restore', () => { askAt = 0; askedThisAbsence = false; returnHome(); });
+  home.on('show', () => { askAt = 0; askedThisAbsence = false; returnHome(); });
 
   // The X button tucks her into the tray instead of quitting.
   home.on('close', (e) => { if (!quitting) { e.preventDefault(); home.hide(); } });
@@ -117,6 +121,7 @@ function place() {
 function startAsk() {
   if (phase !== 'home' || !alive(overlay)) return;
   askAt = 0;
+  askedThisAbsence = true;
   // appear exactly where she was standing in her home window
   const wa = workArea();
   x = clamp(homeContent.x + homePos.x - MARGIN, minX(), maxX());
@@ -144,7 +149,7 @@ function answer(yes) {
     overlay.hide();
     phase = 'home';
     send(home, 'home-away', false);
-    askAt = Date.now() + ASK_AFTER_NO_MS; // ask again later if you are still away
+    askAt = 0;                            // no more questions until you visit her window again
   }
 }
 
