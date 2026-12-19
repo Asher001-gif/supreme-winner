@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'" />
+  <title>Desktop Pet</title>
+  <link rel="stylesheet" href="home.css" />
+</head>
+<body>
+  <div id="stage">
+    <div id="hint">
+      <h1>Desktop Pet</h1>
+      <p id="msg">This is her home. If you minimize this window or switch to another app, she'll ask if she can come out and walk on your screen.</p>
+    </div>
+    <div id="petwrap"><canvas id="pet"></canvas></div>
+    <div id="floor"></div>
+  </div>
+  <script src="pet-sprite.js"></script>
+  <script src="home.js"></script>
+</body>
+</html>

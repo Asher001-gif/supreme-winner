@@ -1,12 +1,15 @@
 # Desktop Pet
 
-A little blue virtual pet that lives at the bottom of your screen (just above the taskbar).
+A little blue virtual pet.
 
-- Idles, walks left and right (left = mirrored sprite) and turns around at screen edges.
-- Always on top of every app, including full-screen ones, so she keeps walking over whatever you are using.
-- Click-through: only the pet itself (and her speech bubble) catches the mouse.
-- Every few minutes she asks **"Can I come to you?"** Yes = she runs along the bottom to the spot under your cursor, stays a few seconds, then wanders again. No / ignored for 10 s = she waits a few minutes before asking again.
-- Tray icon / right-click menu: Call her over, Ask me now, Pause, Start with Windows, Quit.
+**How it works**
+1. When you run `DesktopPet.exe`, her **home window** opens. She walks left and right inside it (mirrored sprite for left) and can never leave it.
+2. If you **minimize** the window or **switch to another app**, she pops up where she was standing and asks: *"Can I come out and walk on your screen?"*
+   - **Yes** - she hops down to the bottom of your screen (just above the taskbar) and walks along it, on top of every app, full-screen apps and the desktop included.
+   - **No** (or ignoring it for 10 s) - she stays home and asks again after 3 minutes if you are still away.
+3. Coming back to her window (click it, Alt-Tab, or tray icon) brings her home again.
+4. While she is out, she is click-through: only she and her bubble catch the mouse.
+5. Closing the window with X tucks her into the tray; **Quit** is in the tray menu (right-click). Tray menu also has: bring her home, call her to your cursor, pause, start with Windows.
 
 ## Run from source
     npm install
